@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Ilusiones Industriales</title>
+    <link rel="stylesheet" href="../css/productos.css" type="text/css">
+</head>
+<body>
+    <iframe src="cabecera.html" width="100%" height="420px"></iframe>
+    
+    <main class="productos-contenedor">
+        <h2 class="titulo-seccion">Nuestros Productos</h2>
+        
+        <div class="categorias">
+            <button class="btn-categoria active" data-categoria="todos">Todos los productos</button>
+            <button class="btn-categoria" data-categoria="tcg">Juegos TCG</button>
+            <button class="btn-categoria" data-categoria="musica">Productos musicales</button>
+            <button class="btn-categoria" data-categoria="accesorios">Accesorios</button>
+        </div>
+        
+        <div class="grid-productos">
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/blog.jpg" alt="Mazo de Pokémon TCG">
+                <div class="info-producto">
+                    <h3>Mazo Inicial Pokémon TCG</h3>
+                    <p class="precio">$24.99</p>
+                    <p class="descripcion">Mazo perfecto para principiantes con 60 cartas y guía de estrategia.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="tcg">
+                <img src="../image/blog1.jpg" alt="Sobre de Yu-Gi-Oh!">
+                <div class="info-producto">
+                    <h3>Sobre Expansion Yu-Gi-Oh!</h3>
+                    <p class="precio">$4.99</p>
+                    <p class="descripcion">Sobre con 9 cartas de la última expansión de Yu-Gi-Oh!.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/blog2.jpg" alt="Guitarra eléctrica">
+                <div class="info-producto">
+                    <h3>Guitarra Eléctrica estilo Grunge</h3>
+                    <p class="precio">$299.99</p>
+                    <p class="descripcion">Guitarra con sonido auténtico para los amantes del grunge.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/blog3.jpg" alt="Fundas para cartas">
+                <div class="info-producto">
+                    <h3>Fundas Protectoras para Cartas</h3>
+                    <p class="precio">$9.99</p>
+                    <p class="descripcion">Paquete de 50 fundas de alta calidad para proteger tus cartas.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="musica">
+                <img src="../image/blog4.jpg" alt="Batería">
+                <div class="info-producto">
+                    <h3>Batería Acústica</h3>
+                    <p class="precio">$499.99</p>
+                    <p class="descripcion">Batería completa ideal para principiantes y profesionales.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+            
+            <div class="producto" data-categoria="accesorios">
+                <img src="../image/blog5.jpg" alt="Figura de Kurt Cobain">
+                <div class="info-producto">
+                    <h3>Figura Coleccionable Kurt Cobain</h3>
+                    <p class="precio">$39.99</p>
+                    <p class="descripcion">Figura detallada del icónico músico de Nirvana.</p>
+                    <button class="btn-comprar">Añadir al carrito</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <iframe src="pie.html" width="100%" height="380px"></iframe>
+    
+    <script>
+        // Filtrado de productos por categoría
+        document.addEventListener('DOMContentLoaded', function() {
+            const botonesCategoria = document.querySelectorAll('.btn-categoria');
+            const productos = document.querySelectorAll('.producto');
+            
+            botonesCategoria.forEach(boton => {
+                boton.addEventListener('click', function() {
+                    // Quitar clase active de todos los botones
+                    botonesCategoria.forEach(btn => btn.classList.remove('active'));
+                    // Añadir clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    const categoria = this.getAttribute('data-categoria');
+                    
+                    // Mostrar u ocultar productos según la categoría
+                    productos.forEach(producto => {
+                        if (categoria === 'todos' || producto.getAttribute('data-categoria') === categoria) {
+                            producto.style.display = 'block';
+                        } else {
+                            producto.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

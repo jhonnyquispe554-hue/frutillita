@@ -1,0 +1,211 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background: none;
+}
+body{
+    font-family: 'Courier New', Courier, monospace;
+    background-color: hsl(261, 100%, 41%);
+    color: #00eeff;
+}
+.nosotros{
+    padding: 4rem 0;
+}
+.container{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+.nosotros-title{
+    text-align: center;
+    margin-bottom: 3rem;
+}
+.nosotros-title h2{
+    font-size: 3rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    background: linear-gradient(to right, #15ff00, #ff5e00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+.nosotros-title p{
+    color: #aaa27d;
+    font-size: 1.4rem;
+    max-width: 600px;
+    margin: 0 auto;
+    font-style: italic;
+}
+.nosotros-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+    gap: 2rem;
+}
+.nosotros-card{
+    background: #1c1c1c;
+    border: 1px solid #444;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.nosotros-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255,215,0,0.15);
+}
+.nosotros-icon{
+    width: 50px;
+    height: 50px;
+    background: #2c2c2c;
+    border: 1px solid #00d9ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: #00ffdd;
+}
+.nosotros-card h3{
+    color: #00d3f8;
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;  
+    text-transform: uppercase;
+}
+.nosotros-card p{
+    color: #c5bfa3;
+    margin-bottom: 0.8rem;
+}
+.btn{
+    padding: 0.8rem 2rem;
+    border: 2px solid #00ffff;
+    border-radius: 0.3rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    background: transparent;
+    color: #00e1ff;
+}
+.btn-primary:hover{
+    background: #00ffff;
+    color: #0d0d0d;
+}
+.modal-checkbox{
+    display: none;
+}
+.modal-overlay{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10,10,10,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 2000;
+}
+.modal-checkbox:checked + .modal-overlay{
+    opacity: 1;
+    visibility: visible;
+}
+.modal-content{
+    background: #1a1a1a;
+    border: 1px solid #00d9ff;
+    border-radius: 0.5rem;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    transform: scale(0.8);
+    transition: transform 0.3s;
+    color: #ddd2a6;
+}
+.modal-checkbox:checked + .modal-overlay .modal-content{
+    transform: scale(1);
+}
+.modal-header{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.modal-price{
+    color: #ff0000;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+.modal-description{
+    color: #4df300;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+.features-title{
+    color: #00fff2;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+.features-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+.feature-item{
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.feature-dot{
+    width: 8px;
+    height: 8px;
+    background: #00eeff;
+    border-radius: 50%;
+}
+.feature-text{
+    color: #c5bfa3;
+    font-size: 0.9rem;
+}
+.close-modal{
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #00eeff;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+@media (max-width: 768px) {
+    .nosotros-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .nosotros-title h2 {
+        font-size: 2rem;
+    }
+    
+    .nosotros-title p {
+        font-size: 1.1rem;
+    }
+    
+    .modal-content {
+        width: 95%;
+        padding: 1rem;
+    }
+    
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}

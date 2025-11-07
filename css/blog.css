@@ -1,0 +1,157 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'Courier New', Courier, monospace;
+    background-color: #af0000;
+    color: #f4f4f4;
+}
+.blog-contenedor {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+}
+
+.titulo-seccion {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #a8ee05;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.articulos-blog {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.articulo {
+    background: #2c2c2c;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(44, 0, 148, 0.637);
+    transition: transform 0.3s ease;
+}
+
+.articulo:hover {
+    transform: translateY(-5px);
+}
+
+.articulo img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.contenido-articulo {
+    padding: 20px;
+}
+
+.contenido-articulo h3 {
+    color: #fdd835;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.fecha {
+    color: #bcbcbc;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.contenido-articulo p {
+    color: #f4f4f4;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.btn-leer-mas {
+    display: inline-block;
+    background: #fdd835;
+    color: #1a1a1a;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-leer-mas:hover {
+    background: #ffeb3b;
+}
+
+.sidebar {
+    background: #2c2c2c;
+    padding: 20px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.sidebar h3 {
+    color: #fdd835;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #fdd835;
+}
+
+.categoria-blog ul {
+    list-style: none;
+    padding: 0;
+}
+
+.categoria-blog li {
+    margin-bottom: 10px;
+}
+
+.categoria-blog a {
+    color: #f4f4f4;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.categoria-blog a:hover {
+    color: #03fad9;
+}
+
+.posts-recientes {
+    margin-top: 30px;
+}
+
+.post-reciente {
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #444;
+}
+
+.post-reciente:last-child {
+    border-bottom: none;
+}
+
+.post-reciente h4 {
+    margin-bottom: 5px;
+}
+
+.post-reciente h4 a {
+    color: #f4f4f4;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.post-reciente h4 a:hover {
+    color: #05f2fa;
+}
+
+.post-reciente p {
+    color: #bcbcbc;
+    font-size: 0.9rem;
+}
